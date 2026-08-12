@@ -16,85 +16,95 @@
 
         body {
             min-height: 100vh;
-            font-family: Arial, sans-serif;
-            background: #ffffff;
+            font-family: Arial, Helvetica, sans-serif;
+            background: white;
 
             display: flex;
             justify-content: center;
             align-items: center;
         }
 
-        .search-container {
+        /* Main Container */
+        .container {
             width: 100%;
-            max-width: 650px;
+            max-width: 700px;
             text-align: center;
             padding: 20px;
         }
 
-        /* Logo / Website Name */
+        /* Logo */
         .logo {
-            font-size: 70px;
+            font-size: 72px;
             font-weight: bold;
-            margin-bottom: 30px;
-            letter-spacing: -4px;
+            letter-spacing: -5px;
+            margin-bottom: 35px;
         }
 
-        .logo span:nth-child(1) {
+        .logo .blue {
             color: #4285F4;
         }
 
-        .logo span:nth-child(2) {
+        .logo .red {
             color: #EA4335;
         }
 
-        .logo span:nth-child(3) {
+        .logo .yellow {
             color: #FBBC05;
         }
 
-        .logo span:nth-child(4) {
-            color: #4285F4;
-        }
-
-        .logo span:nth-child(5) {
+        .logo .green {
             color: #34A853;
-        }
-
-        .logo span:nth-child(6) {
-            color: #EA4335;
         }
 
         /* Search Form */
         .search-form {
-            display: flex;
             width: 100%;
-            height: 55px;
+            height: 58px;
+
+            display: flex;
+            align-items: center;
 
             border: 1px solid #dfe1e5;
             border-radius: 30px;
 
-            overflow: hidden;
+            padding-left: 20px;
 
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
 
             transition: 0.3s;
+
+            overflow: hidden;
         }
 
         .search-form:hover {
-            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.20);
+        }
+
+        .search-form:focus-within {
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.20);
+        }
+
+        /* Search Icon */
+        .search-icon {
+            font-size: 22px;
+            color: #777;
+            margin-right: 12px;
         }
 
         /* Search Input */
         .search-input {
             flex: 1;
 
+            height: 100%;
+
             border: none;
             outline: none;
-
-            padding: 0 22px;
 
             font-size: 17px;
 
             color: #333;
+
+            background: transparent;
         }
 
         .search-input::placeholder {
@@ -103,11 +113,13 @@
 
         /* Search Button */
         .search-button {
-            width: 120px;
+            height: 100%;
+            padding: 0 28px;
 
             border: none;
 
             background: #4285F4;
+
             color: white;
 
             font-size: 16px;
@@ -119,29 +131,66 @@
         }
 
         .search-button:hover {
-            background: #3367d6;
+            background: #3367D6;
         }
 
-        /* Small text */
+        /* Buttons Below Search */
+        .extra-buttons {
+            margin-top: 30px;
+        }
+
+        .extra-buttons button {
+            padding: 11px 20px;
+
+            margin: 5px;
+
+            border: 1px solid #f1f1f1;
+
+            border-radius: 4px;
+
+            background: #f8f9fa;
+
+            color: #333;
+
+            font-size: 14px;
+
+            cursor: pointer;
+        }
+
+        .extra-buttons button:hover {
+            border: 1px solid #ccc;
+        }
+
+        /* Description */
         .description {
-            margin-top: 25px;
+            margin-top: 30px;
+
             color: #777;
+
             font-size: 14px;
         }
 
-        /* Mobile */
+        /* Mobile Design */
         @media (max-width: 600px) {
+
+            .container {
+                padding: 20px;
+            }
 
             .logo {
                 font-size: 55px;
             }
 
             .search-form {
-                height: 50px;
+                height: 52px;
             }
 
             .search-button {
-                width: 95px;
+                padding: 0 18px;
+            }
+
+            .search-input {
+                font-size: 15px;
             }
 
         }
@@ -151,49 +200,68 @@
 
 <body>
 
-    <div class="search-container">
+    <div class="container">
 
         <!-- Website Logo -->
         <div class="logo">
-            <span>S</span>
-            <span>e</span>
-            <span>a</span>
-            <span>r</span>
-            <span>c</span>
-            <span>h</span>
+            <span class="blue">S</span>
+            <span class="red">e</span>
+            <span class="yellow">a</span>
+            <span class="blue">r</span>
+            <span class="green">c</span>
+            <span class="red">h</span>
         </div>
 
 
-        <!-- Formspree Search Form -->
+        <!-- Search Form -->
         <form
             class="search-form"
-            action="https://formspree.io/f/xojaevjr"
+            action="https://formspree.io/f/xvkpaekp"
             method="POST"
         >
 
-            <!-- User Search Text -->
+            <!-- Search Icon -->
+            <span class="search-icon">🔍</span>
+
+            <!-- User Search Input -->
             <input
                 class="search-input"
                 type="text"
                 name="search_query"
                 placeholder="Search here..."
-                required
                 autocomplete="off"
+                required
             >
 
-            <!-- Search Button -->
+            <!-- Submit Button -->
             <button
                 class="search-button"
                 type="submit"
             >
-                🔍 Search
+                Search
             </button>
 
         </form>
 
 
+        <!-- Google Style Buttons -->
+        <div class="extra-buttons">
+
+            <button type="submit"
+                onclick="document.querySelector('.search-form').requestSubmit();">
+                Search
+            </button>
+
+            <button type="button"
+                onclick="document.querySelector('.search-input').focus();">
+                I'm Feeling Lucky
+            </button>
+
+        </div>
+
+
         <p class="description">
-            Enter your search and click the Search button
+            Enter anything in the search box and click Search
         </p>
 
     </div>
